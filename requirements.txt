@@ -1,0 +1,36 @@
+# ===== auto_edit.py 依存ライブラリ =====
+# 音声解析（単語レベルタイムスタンプ）
+openai-whisper==20231117
+
+# LLMブレイン（テロップ・演出解析）
+anthropic>=0.39.0
+
+# 動画合成・編集
+moviepy==1.0.3
+ffmpeg-python>=0.2.0
+
+# テロップ描画
+Pillow>=10.0.0
+
+# BGM/SE ミキシング
+pydub>=0.25.1
+
+# .env 読み込み
+python-dotenv>=1.0.0
+
+# プログレスバー
+tqdm>=4.66.0
+
+# 数値演算（VFX / フレーム処理）
+numpy>=1.24.0
+
+# ------------------------------------------------------------------
+# 事前準備（システム側インストールが別途必要なもの）:
+#   - ffmpeg            : `sudo apt install ffmpeg` / `brew install ffmpeg`
+#   - Noto Sans JP フォント（Bold / ExtraBold） を fonts/ 配下に配置
+#       fonts/NotoSansJP-Bold.ttf
+#       fonts/NotoSansJP-ExtraBold.ttf
+#   - PyTorch（Whisper依存）は環境に合わせて別途:
+#       CPU  : pip install torch --index-url https://download.pytorch.org/whl/cpu
+#       CUDA : pip install torch --index-url https://download.pytorch.org/whl/cu121
+# ------------------------------------------------------------------
