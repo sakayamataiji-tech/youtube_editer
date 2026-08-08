@@ -1,8 +1,21 @@
 .env
 __pycache__/
 *.pyc
-output.mp4
+
+# フォント・素材（ライセンス物・バイナリは各自配置）
 fonts/*.ttf
 fonts/*.ttc
 assets/*.mp3
 assets/*.wav
+
+# 入出力・生成物（メディアや編集プランは成果物なので追跡しない）
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+*.mp4
+*.mov
+*.wav
+
+# ローカル検証用の一時ffmpegリンク
+.ffbin/

@@ -1,36 +1,46 @@
-# ===== auto_edit.py 依存ライブラリ =====
-# 音声解析（単語レベルタイムスタンプ）
-openai-whisper==20231117
+# ===== StockSun系 自動編集パイプライン 依存ライブラリ =====
 
-# LLMブレイン（テロップ・演出解析）
-anthropic>=0.39.0
+# --- LLM文脈判断エンジン（Decision Engine） ---
+anthropic>=0.40.0
 
-# 動画合成・編集
+# --- 音声解析（単語レベルタイムスタンプ） ---
+# どちらか一方でよい。faster-whisper が優先的に使われる（速い・省メモリ）。
+faster-whisper>=1.0.0
+# openai-whisper==20231117      # 代替。使う場合はコメント解除（torch が必要）
+
+# --- 動画編集・合成 ---
 moviepy==1.0.3
 ffmpeg-python>=0.2.0
 
-# テロップ描画
+# --- テロップ描画 ---
 Pillow>=10.0.0
 
-# BGM/SE ミキシング
-pydub>=0.25.1
-
-# .env 読み込み
-python-dotenv>=1.0.0
-
-# プログレスバー
-tqdm>=4.66.0
-
-# 数値演算（VFX / フレーム処理）
+# --- 数値演算（無音解析 / ズーム / フレーム処理） ---
 numpy>=1.24.0
 
+# --- BGM/SE ミキシング・ダッキング ---
+pydub>=0.25.1
+
+# --- .env 読み込み ---
+python-dotenv>=1.0.0
+
+# --- 進捗表示 ---
+tqdm>=4.66.0
+
 # ------------------------------------------------------------------
-# 事前準備（システム側インストールが別途必要なもの）:
-#   - ffmpeg            : `sudo apt install ffmpeg` / `brew install ffmpeg`
-#   - Noto Sans JP フォント（Bold / ExtraBold） を fonts/ 配下に配置
+# 任意（あると精度・機能が上がる）:
+#   opencv-python>=4.8   : 映像フラグ（動き/シーン変化）抽出に使用
+#   webrtcvad>=2.0.10    : 音声区間検出の併用（無音候補の補強）
+# ------------------------------------------------------------------
+# システム側インストールが別途必要なもの:
+#   - ffmpeg  : `sudo apt install ffmpeg` / `brew install ffmpeg`
+#               （見つからない場合は環境変数 FFMPEG_BINARY で明示指定可能。
+#                 imageio-ffmpeg や Playwright 同梱 ffmpeg も自動検出する）
+#   - 日本語フォント（Noto Sans JP Bold / ExtraBold）を fonts/ 配下へ:
 #       fonts/NotoSansJP-Bold.ttf
 #       fonts/NotoSansJP-ExtraBold.ttf
-#   - PyTorch（Whisper依存）は環境に合わせて別途:
-#       CPU  : pip install torch --index-url https://download.pytorch.org/whl/cpu
-#       CUDA : pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   - 効果音・BGM を assets/ 配下へ:
+#       assets/se_dokan.mp3  assets/se_pon.mp3  assets/bgm.mp3（任意）
+#   - openai-whisper を使う場合は PyTorch を環境に合わせて:
+#       CPU : pip install torch --index-url https://download.pytorch.org/whl/cpu
 # ------------------------------------------------------------------
